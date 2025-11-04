@@ -6,13 +6,19 @@ import {
   TouchableOpacity,
   ScrollView,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import { AuthContext } from "../contexts/AuthContext";
 
 const HomeScreen = () => {
+  const navigation = useNavigation();
   const { logout } = useContext(AuthContext);
 
   const handleLogout = () => {
     logout();
+  };
+
+  const navigateToScreen = (screenName) => {
+    navigation.navigate(screenName);
   };
 
   return (
@@ -27,40 +33,55 @@ const HomeScreen = () => {
       </View>
 
       <View style={styles.features}>
-        <View style={styles.featureCard}>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigateToScreen("MoodTracking")}
+        >
           <Text style={styles.featureTitle}>Track Your Mood</Text>
           <Text style={styles.featureDescription}>
             Log your daily moods and see patterns over time
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.featureCard}>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigateToScreen("Journal")}
+        >
           <Text style={styles.featureTitle}>Journal Your Thoughts</Text>
           <Text style={styles.featureDescription}>
             Express yourself safely and privately
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.featureCard}>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigateToScreen("Chat")}
+        >
           <Text style={styles.featureTitle}>Chat with AI</Text>
           <Text style={styles.featureDescription}>
             Get empathetic support and guidance anytime
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.featureCard}>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigateToScreen("Analytics")}
+        >
           <Text style={styles.featureTitle}>View Analytics</Text>
           <Text style={styles.featureDescription}>
             Understand your mental health trends
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.featureCard}>
+        <TouchableOpacity
+          style={styles.featureCard}
+          onPress={() => navigateToScreen("Tips")}
+        >
           <Text style={styles.featureTitle}>Daily Tips</Text>
           <Text style={styles.featureDescription}>
             Receive personalized stress management tips
           </Text>
-        </View>
+        </TouchableOpacity>
       </View>
 
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
@@ -121,7 +142,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   logoutButton: {
-    backgroundColor: "#FF6B6B",
+    backgroundColor: "#350fdfff",
     borderRadius: 8,
     padding: 15,
     alignItems: "center",

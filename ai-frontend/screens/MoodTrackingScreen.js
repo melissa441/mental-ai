@@ -29,9 +29,13 @@ const MoodTrackingScreen = () => {
   const fetchMoods = async () => {
     try {
       const response = await moodAPI.getMoods();
-      setMoods(response.data);
+      // Handle paginated response or direct array
+      const moodsData = response.data.results || response.data || [];
+      setMoods(moodsData);
     } catch (error) {
+      console.error("Error fetching moods:", error);
       Alert.alert("Error", "Failed to fetch moods");
+      setMoods([]);
     } finally {
       setLoading(false);
     }
@@ -40,8 +44,8 @@ const MoodTrackingScreen = () => {
   const addMood = async (moodValue) => {
     try {
       await moodAPI.createMood({ mood: moodValue });
-      fetchMoods(); // Refresh the list
       Alert.alert("Success", "Mood logged successfully!");
+      fetchMoods(); // Refresh the list after success alert
     } catch (error) {
       Alert.alert("Error", "Failed to log mood");
     }
@@ -84,13 +88,15 @@ const MoodTrackingScreen = () => {
 
       {loading ? (
         <Text style={styles.loadingText}>Loading...</Text>
-      ) : (
+      ) : moods && moods.length > 0 ? (
         <FlatList
           data={moods.slice(0, 10)} // Show last 10 entries
           renderItem={renderMoodItem}
           keyExtractor={(item) => item.id.toString()}
           style={styles.moodList}
         />
+      ) : (
+        <Text style={styles.loadingText}>No moods logged yet.</Text>
       )}
     </View>
   );

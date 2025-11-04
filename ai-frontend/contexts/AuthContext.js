@@ -78,9 +78,23 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error("Registration error:", error);
       setIsAuthenticated(false);
+      let errorMessage = "Registration failed";
+      if (error.response?.data) {
+        // Handle different error formats
+        if (typeof error.response.data === "string") {
+          errorMessage = error.response.data;
+        } else if (error.response.data.detail) {
+          errorMessage = error.response.data.detail;
+        } else if (error.response.data.message) {
+          errorMessage = error.response.data.message;
+        } else if (typeof error.response.data === "object") {
+          // Convert object to string
+          errorMessage = JSON.stringify(error.response.data);
+        }
+      }
       return {
         success: false,
-        error: error.response?.data || "Registration failed",
+        error: errorMessage,
       };
     }
   };

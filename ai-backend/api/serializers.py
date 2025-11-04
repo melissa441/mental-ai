@@ -36,7 +36,8 @@ class LoginSerializer(serializers.Serializer):
 class MoodEntrySerializer(serializers.ModelSerializer):
     class Meta:
         model = MoodEntry
-        fields = '__all__'
+        fields = ['id', 'mood', 'date']
+        read_only_fields = ['date']
 
 class JournalEntrySerializer(serializers.ModelSerializer):
     class Meta:

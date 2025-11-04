@@ -32,7 +32,7 @@ SECRET_KEY = 'django-insecure-17yxv)96gw_adqi$1v&dij7=3ys-i*^yg&kbz(1fx+36s56ac#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -109,6 +109,9 @@ SIMPLE_JWT = {
 }
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",  # React Native dev server or your app's domain
+    "http://localhost:8081",  # React Native Metro bundler
+    "http://10.0.2.2:8000",  # Android emulator
+    "http://192.168.1.1:8000",  # Local network IP (adjust to your IP)
     # Add your production domain here, e.g., "https://yourapp.com"
 ]
 

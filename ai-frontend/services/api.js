@@ -1,10 +1,11 @@
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_BASE_URL = "http://localhost:8000/api"; // Change to your backend URL
+const API_BASE_URL = "http://192.168.1.65:8000/api"; // Localhost for testing
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 3000, // 10 seconds timeout
 });
 
 // Add token to requests
@@ -15,6 +16,15 @@ api.interceptors.request.use(async (config) => {
   }
   return config;
 });
+
+// Add response interceptor for better error handling
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error("API Error:", error);
+    return Promise.reject(error);
+  }
+);
 
 // Auth endpoints
 export const authAPI = {

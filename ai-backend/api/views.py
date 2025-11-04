@@ -12,6 +12,7 @@ class MoodEntryViewSet(viewsets.ModelViewSet):
     queryset = MoodEntry.objects.all()
     serializer_class = MoodEntrySerializer
     permission_classes = [permissions.IsAuthenticated]
+    ordering = ['-date']
 
     def get_queryset(self):
         return MoodEntry.objects.filter(user=self.request.user)
@@ -34,6 +35,7 @@ class JournalEntryViewSet(viewsets.ModelViewSet):
 genai.configure(api_key=settings.GEMINI_API_KEY)
 
 @api_view(['POST'])
+@permission_classes([])  # Allow unauthenticated access for registration
 def register_user(request):
     if request.method == 'POST':
         serializer = RegisterSerializer(data=request.data)
